@@ -1,0 +1,28 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/game_rental?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true&allowEmptyPassword=true
+    username: root
+    password: ""
+
+jwt:
+  secret: dev-secret-key-for-testing-only-please-change-in-production-environment-12345678
+  expiration-ms: 7200000
+
+security:
+  credentials-key: dev-aes-key-for-testing-only-32chars-minimum-required
+
+alipay:
+  app-id: 2021000000000000
+  private-key: MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQC
+  alipay-public-key: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA
+  gateway-url: https://openapi-sandbox.dl.alipaydev.com/gateway.do
+  notify-url: http://localhost:8080/api/payment/notify
+  return-url: http://localhost:3000/payment/success
+  sign-type: RSA2
+  charset: UTF-8
+  format: json
+
+migration:
+  enabled: false
+  confirm: false

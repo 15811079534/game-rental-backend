@@ -1,0 +1,51 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: rental-backend
+  
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/game_rental?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true
+    username: root
+    password:
+  
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+      timeout: 5000
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+logging:
+  level:
+    com.rental.backend: DEBUG
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration-ms: 7200000
+
+security:
+  credentials-key: ${CREDENTIALS_AES_KEY}
+
+alipay:
+  app-id: ${ALIPAY_APP_ID}
+  private-key: ${ALIPAY_PRIVATE_KEY}
+  alipay-public-key: ${ALIPAY_PUBLIC_KEY}
+  gateway-url: https://openapi-sandbox.dl.alipaydev.com/gateway.do
+  notify-url: ${ALIPAY_NOTIFY_URL:http://localhost:8080/api/payment/notify}
+  return-url: ${ALIPAY_RETURN_URL:http://localhost:3000/payment/success}
+  sign-type: RSA2
+  charset: UTF-8
+  format: json
+
+migration:
+  enabled: ${MIGRATION_ENABLED:false}
+  confirm: ${MIGRATION_CONFIRM:false}
